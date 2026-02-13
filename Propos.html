@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Bry-Art</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Syne:wght@400;600;700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #4bfa34;
+            --secondary-green: #2d9e1f;
+            --accent-light: #90ff7e;
+            --accent-pale: #ccf7ce;
+            --dark-bg: #0a0a0a;
+            --dark-green: #0d2818;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Enhanced Background */
+        .bg-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            background: url('image/Logo_version_Finalversion01.jpg') no-repeat center center/cover;
+            filter: blur(12px) brightness(0.25);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 64, 32, 0.9), rgba(0, 40, 20, 0.95));
+        }
+
+        /* Animated mesh gradients */
+        .mesh-gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: meshFloat 20s ease-in-out infinite;
+            opacity: 0.35;
+        }
+
+        .mesh-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(75, 250, 52, 0.4), transparent);
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .mesh-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(144, 255, 126, 0.3), transparent);
+            bottom: 10%;
+            right: -5%;
+            animation-delay: 7s;
+        }
+
+        .mesh-3 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(45, 158, 31, 0.35), transparent);
+            top: 50%;
+            right: 20%;
+            animation-delay: 14s;
+        }
+
+        @keyframes meshFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(80px, -60px) scale(1.15);
+            }
+            66% {
+                transform: translate(-60px, 80px) scale(0.9);
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 10s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-40px) translateX(25px);
+                opacity: 0.6;
+            }
+        }
+
+        /* Noise texture */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 100;
+            mix-blend-mode: overlay;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 5% 140px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Side */
+        .profile-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+        }
+
+        .profile-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            background: conic-gradient(from 0deg, var(--primary-green), var(--accent-light), var(--primary-green));
+            border-radius: 50%;
+            animation: spinGlow 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes spinGlow {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .profile-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -30px;
+            background: radial-gradient(circle, rgba(75, 250, 52, 0.2), transparent);
+            border-radius: 50%;
+            filter: blur(20px);
+            z-index: -2;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--dark-bg);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.08) rotate(5deg);
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(75, 250, 52, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(75, 250, 52, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--accent-pale);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            animation: fadeInRight 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(75, 250, 52, 0.1);
+            border: 1px solid rgba(75, 250, 52, 0.3);
+            border-radius: 40px;
+            color: var(--primary-green);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, var(--accent-pale), var(--primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content .description {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #b8e6ba;
+            font-weight: 400;
+            max-width: 700px;
+        }
+
+        /* Content Cards */
+        .content-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 50px;
+            text-align: center;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 45px 40px;
+            border: 1px solid rgba(75, 250, 52, 0.2);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.5s; }
+        .card:nth-child(2) { animation-delay: 0.7s; }
+        .card:nth-child(3) { animation-delay: 0.9s; }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(75, 250, 52, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(75, 250, 52, 0.5);
+            box-shadow: 0 25px 60px rgba(75, 250, 52, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(75, 250, 52, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .card:hover h2 {
+            color: var(--primary-green);
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #b8e6ba;
+            font-weight: 400;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            margin-top: 80px;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(75, 250, 52, 0.2);
+            animation: fadeInUp 1s ease 1s backwards;
+        }
+
+        .skills-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(75, 250, 52, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(75, 250, 52, 0.3);
+            transform: translateX(10px);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(75, 250, 52, 0.2), rgba(45, 158, 31, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .skill-info h3 {
+            font-size: 1.2rem;
+            color: var(--accent-pale);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .skill-info p {
+            font-size: 0.9rem;
+            color: #8fcc91;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(75, 250, 52, 0.2);
+            z-index: 1000;
+            display: flex;
+            gap: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-bar:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+            border-color: rgba(75, 250, 52, 0.4);
+        }
+
+        .nav-bar a {
+            color: var(--accent-pale);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .nav-bar a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-green), var(--secondary-green));
+            transition: width 0.3s ease;
+        }
+
+        .nav-bar a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-bar a:hover::after {
+            width: 100%;
+        }
+
+        .nav-bar a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-bar a.active::after {
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .profile-side {
+                margin: 0 auto;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 80px 5% 140px;
+            }
+
+            .profile-image-wrapper {
+                width: 250px;
+                height: 250px;
+            }
+
+            .profile-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stat-item {
+                width: 100%;
+            }
+
+            .content-grid {
+                gap: 30px;
+            }
+
+            .card {
+                padding: 35px 30px;
+            }
+
+            .skills-section {
+                padding: 30px 20px;
+            }
+
+            .nav-bar {
+                bottom: 20px;
+                padding: 15px 25px;
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-bar a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .profile-image-wrapper {
+                width: 200px;
+                height: 200px;
+            }
+
+            .card {
+                padding: 30px 25px;
+            }
+
+            .card-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-bar {
+                width: 90%;
+                padding: 15px 20px;
+                gap: 12px;
+            }
+
+            .nav-bar a {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Background -->
+    <div class="bg-container">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+        <div class="mesh-gradient mesh-1"></div>
+        <div class="mesh-gradient mesh-2"></div>
+        <div class="mesh-gradient mesh-3"></div>
+    </div>
+
+    <!-- Animated Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="profile-side">
+                <div class="profile-image-wrapper">
+                    <img src="image/WhatsApp Image 2025-10-11 at 14.52.51.jpeg" alt="Bry-Art" class="profile-image">
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Années</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">200+</span>
+                        <span class="stat-label">Œuvres</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-label">Qui suis-je ?</span>
+                <h1>Bry-Art</h1>
+                <p class="subtitle">Artiste Visionnaire</p>
+                <p class="description">
+                    Un voyage artistique qui transcende les frontières entre le réel et l'imaginaire, 
+                    où chaque création devient une fenêtre vers un monde de possibilités infinies. 
+                    Je transforme les émotions en couleurs, les rêves en formes, et les histoires en œuvres d'art.
+                </p>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-section">
+            <h2 class="section-title">Mon Univers Créatif</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h2>Mon Parcours</h2>
+                    <p>
+                        Artiste autodidacte avec plus de 10 ans d'expérience dans le dessin et la peinture numérique. 
+                        Mon voyage a débuté dans les rues de Paris, où j'ai trouvé inspiration dans les couleurs 
+                        vibrantes et les histoires des gens. Aujourd'hui, je crée des œuvres qui mêlent nature, 
+                        émotion et modernité.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h2>Mes Inspirations</h2>
+                    <p>
+                        Je puise mon inspiration dans les paysages naturels, la musique électronique, et les récits 
+                        de science-fiction. Chaque œuvre est une exploration de l'imaginaire, fusionnant des éléments 
+                        réels avec des touches surréalistes pour captiver et émouvoir.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🌟</div>
+                    <h2>Ma Vision</h2>
+                    <p>
+                        L'art est un langage universel qui transcende les barrières culturelles et linguistiques. 
+                        Ma mission est de créer des œuvres qui touchent l'âme, provoquent la réflexion, et inspirent 
+                        les autres à voir le monde sous un angle nouveau et merveilleux.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="skills-section">
+            <h2 class="skills-title">Mes Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">🖌️</div>
+                    <div class="skill-info">
+                        <h3>Dessin Traditionnel</h3>
+                        <p>Crayon, encre, aquarelle</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">💻</div>
+                    <div class="skill-info">
+                        <h3>Art Numérique</h3>
+                        <p>Illustration digitale, painting</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🎭</div>
+                    <div class="skill-info">
+                        <h3>Concept Art</h3>
+                        <p>Design de personnages, environnements</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🌈</div>
+                    <div class="skill-info">
+                        <h3>Théorie des Couleurs</h3>
+                        <p>Harmonies chromatiques avancées</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+   <nav class="nav-bar">
+        <a href="Acceuil.html">Accueil</a>
+        <a href="4 Biographie.php">Bio</a>
+        <a href="3 oeuvres.php">Galerie</a>
+        <a href="Propos.html">À propos</a>
+        <a href="6 Contact et lien.html">Contact</a>
+        <a href="FAQ&Mess.php">FAQ et Messages</a>
+    </nav>
+
+
+    <script>
+        // Generate animated particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 35;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

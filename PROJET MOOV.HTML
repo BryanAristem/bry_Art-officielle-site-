@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal en mouvement</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #87CEEB;
+            margin: 0;
+        }
+
+        .bird {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .body {
+            width: 50px;
+            height: 50px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+            left: 25px;
+        }
+
+        .wing {
+            width: 30px;
+            height: 50px;
+            background-color: #FFA500;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+        }
+
+        .left-wing {
+            left: 0;
+            transform-origin: top right;
+            animation: flap 0.5s infinite alternate;
+        }
+
+        .right-wing {
+            right: 0;
+            transform-origin: top left;
+            animation: flap 0.5s infinite alternate;
+        }
+
+        @keyframes flap {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(30deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bird">
+        <div class="body"></div>
+        <div class="wing left-wing"></div>
+        <div class="wing right-wing"></div>
+    </div>
+</body>
+</html>
